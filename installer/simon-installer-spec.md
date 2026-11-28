@@ -104,23 +104,22 @@ time set karna, date, ya kuch select karna. Sab apna daal diyo."
   your files are already saved somewhere else."
 - Disk list (detected at runtime, real names and sizes):
   - 128 GB SSD — "Install Simon OS here" (selected by default)
-  - 931 GB HDD — "Erase and use as storage" (selected by default)
+  - 931 GB HDD — "Left alone — not touched by the installer"
 - One option, selected by default, and the only option in v1:
-  **"Erase all disks — full wipe"**. It wipes the SSD (install
-  target) and the HDD (second disk) and creates:
+  **"Erase the 128 GB SSD — full wipe of the SSD only"**. It wipes
+  the SSD (install target) and creates:
   - SSD: EFI system partition 512 MB (FAT32), root `/` ext4 (rest
     of the SSD), swap file 2 GB (no separate swap partition —
     3.7 GB RAM laptop, swap file is enough and simpler).
-  - HDD: single ext4 partition, mounted as `/data`, labelled
-    "Simon Data".
+  - HDD: nothing. The installer never touches the HDD in v1
+    (user decision 2026-11-28: only the 128 GB SSD is wiped,
+    the rest is ignored).
 - What is NOT offered in v1: "Install alongside another OS",
-  "Manual partitioning", "Encrypt the disk". Those are v2. If the
-  user picks the disk screen and the HDD is missing (e.g. removed),
-  the installer shows "Second disk not found — only the SSD will
-  be erased" and continues; it never fails the install for a
-  missing second disk.
+  "Manual partitioning", "Encrypt the disk". Those are v2. The HDD
+  is never touched by the installer in v1, present or not, so
+  there is no second-disk handling and no second-disk message.
 - A final confirmation line, typed by the user: the user must tick
-  "I understand everything on these disks will be erased" before
+  "I understand everything on the SSD will be erased" before
   Next is enabled. No tick, no Next.
 - Buttons: [← Back] [Install Simon OS →] (the Next button on this
   screen is the install button; its label changes to make that clear)
@@ -151,7 +150,7 @@ time set karna, date, ya kuch select karna. Sab apna daal diyo."
 - Title: "Simon OS is ready"
 - S logo, "Welcome to Simon OS 1.0" and the user's name.
 - Summary: what was installed (Simon OS 1.0 on the 128 GB SSD,
-  931 GB HDD as Simon Data, timezone Asia/Kolkata, username).
+  931 GB HDD left untouched, timezone Asia/Kolkata, username).
 - One primary button: [Restart now] — restarts into the clean boot
   → white lock screen → desktop.
 - Secondary link: "Remove the pen drive before the laptop restarts,
@@ -167,18 +166,16 @@ From `installer/calamares/settings.conf`. Modules run in this order:
 4. `users` — Screen 4. Auto-login is not offered: `users.conf` sets
    `displayAutologin: false` (checkbox hidden) and
    `doAutologin: false` (never applied).
-5. `partition` — Screen 5 (erase-all-disks, SSD + HDD plan).
-6. `shellprocess` (`simon-wipe-second-disk`) — wipes the HDD
-   before partitioning. Runs once, before `partition` writes its
-   layout. Config in `installer/calamares/shellprocess.conf`.
-7. `mount` — mounts the new system (Calamares internal).
-8. `unpackfs` — copies the live system (Calamares internal).
-9. `machineid`, `fstab`, `locale` (system), `keyboard` (system),
+5. `partition` — Screen 5 (erase the 128 GB SSD only; the HDD is
+   never touched).
+6. `mount` — mounts the new system (Calamares internal).
+7. `unpackfs` — copies the live system (Calamares internal).
+8. `machineid`, `fstab`, `locale` (system), `keyboard` (system),
    `localecfg`, `users` (system), `displaymanager`,
    `grubcfg`, `initramfs`, `umount` — Calamares internal steps,
    in Calamares' standard order. Their on-screen names are
    overridden to the Screen 6 wording above via `branding.conf`.
-10. `finished` — Screen 7.
+9. `finished` — Screen 7.
 
 ## 5. Calamares files in this repo
 
@@ -187,8 +184,8 @@ From `installer/calamares/settings.conf`. Modules run in this order:
 | `installer/calamares/settings.conf` | Module order, instance IDs, `dontChroot` flags. |
 | `installer/calamares/branding.conf` | All strings, colours, logo, window size, slideshow off. |
 | `installer/calamares/users.conf` | Users module: `displayAutologin: false`, `doAutologin: false` — the auto-login checkbox is not shown and autologin is never applied. |
-| `installer/calamares/shellprocess.conf` | The wipe-second-disk job (runs `simon-wipe-second-disk.sh`). |
-| `installer/calamares/simon-wipe-second-disk.sh` | Real script: finds every non-removable disk except the install target and the live USB, zaps it with `sgdisk --zap-all`, writes a fresh GPT. Refuses to run if it cannot identify the live USB. |
+| `installer/calamares/shellprocess.conf` | UNUSED since 2026-11-28 (HDD untouched — user decision). Kept in repo, not referenced by settings.conf. |
+| `installer/calamares/simon-wipe-second-disk.sh` | UNUSED since 2026-11-28 (HDD untouched — user decision). Kept in repo, not referenced by settings.conf. |
 
 ## 6. What the installer must never show
 

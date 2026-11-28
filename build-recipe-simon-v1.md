@@ -26,8 +26,9 @@ Kept from LinkVy OS, because it worked:
   Writing only to `/etc/skel` left the live desktop stock Xubuntu.
 - Brave as the only browser, IST timezone, hostname rule, updater
   checking GitHub Releases, version file in `/etc/`.
-- Full wipe of both drives on install, no backup (user confirmed
-  2026-11-11 and again for Simon OS 2026-11-28).
+- Only the 128 GB SSD is wiped on install; the 931 GB HDD is left
+  completely untouched (user decision 2026-11-28 21:30 IST — this
+  supersedes the 2026-11-11 full-wipe-of-both-drives call).
 
 Changed for Simon OS:
 
@@ -259,8 +260,10 @@ How it is built:
   lists the slow services in the test log and they are disabled
   in the next build — no silent slowness).
 - The two OSes that caused the GRUB menu (Fedora on SSD, old
-  Ubuntu on HDD) are both wiped at install, so there is only one
-  boot entry ever.
+  Ubuntu on HDD): only the SSD is wiped at install, so Fedora is
+  gone; the old Ubuntu stays on the HDD but is never booted —
+  GRUB is hidden (timeout 0) and boots the SSD directly, so
+  there is only one boot entry ever.
 
 ## 6. Installer (own installer — Calamares)
 
@@ -280,11 +283,10 @@ Full design in `installer/simon-installer-spec.md`. Short version:
 - Screens in order: Welcome → Location/Time → Keyboard → User →
   Disk → Install → Done. Every screen is white Alabaster, S logo,
   Hanken Grotesk, "Simon OS" strings only.
-- Disk screen: **Erase all disks (SSD + HDD), full wipe, no
-  backup** is the default and the only option offered in v1.
-  The installer wipes the SSD (install target) and the HDD
-  (second disk) via a shellprocess job before partitioning.
-  The user confirmed full wipe of both drives, nothing kept.
+- Disk screen: **Erase the 128 GB SSD only, full wipe of the SSD**
+  is the default and the only option offered in v1. The installer
+  wipes only the SSD (install target, via the partition module).
+  The 931 GB HDD is never touched (user decision 2026-11-28).
 - The installer is launched from the live desktop by an
   "Install Simon OS" desktop icon and dock entry. It does not
   auto-start (the user live-tests first).
@@ -452,11 +454,9 @@ source and Ubuntu 24.04 package lists, not guessed.
 **Not yet proven:** whether Calamares now starts — that can only be
 proven by booting the new ISO. Trigger a build, live-test, then install.
 
-**Known gap, NOT fixed here (needs the user's call):** the wipe script
-(`installer/calamares/simon-wipe-second-disk.sh`) takes the install
-target as `$1`, but `shellprocess.conf` calls it with no argument, so
-it exits 0 and wipes nothing — the second disk is currently NOT wiped
-by the installer. Fixing it means passing the target device through
-Calamares (e.g. `${ROOT}` + `findmnt`), which is a behaviour change
-that can wipe the wrong disk if wrong, so it was left alone on
-purpose. Flag it to the user before the next build.
+**Second-disk wipe — RESOLVED by the user's call 2026-11-28
+21:30 IST:** wipe ONLY the 128 GB SSD, ignore the rest. The
+wipe-second-disk shellprocess instance was removed from
+settings.conf entirely (the script was broken anyway — it took
+the target as `$1` but was called with no argument, so it wiped
+nothing). The HDD is never touched by the installer in v1.
