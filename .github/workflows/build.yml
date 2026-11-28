@@ -1,1 +1,27 @@
-
+name: Build Simon OS ISO
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Simon OS version"
+        required: true
+        default: "1.0"
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build tools
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y squashfs-tools xorriso isolinux \
+            librsvg2-bin wget curl rsync
+      - name: Build ISO
+        env:
+          VERSION: ${{ inputs.version }}
+        run: sudo bash build/simonos-build.sh
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: simon-os-v${{ inputs.version }}-iso
+          path: output/
