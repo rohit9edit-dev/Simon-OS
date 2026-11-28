@@ -88,6 +88,8 @@ mount -t sysfs sys rootfs/sys
 cp "$REPO/build/simonos-customize.sh" rootfs/simonos-customize.sh
 cp "$REPO/build/simon-update-check.sh" rootfs/usr/local/bin/simon-update-check
 chmod +x rootfs/usr/local/bin/simon-update-check
+cp "$REPO/build/simon-live-fix.sh" rootfs/usr/local/bin/simon-live-fix.sh
+chmod +x rootfs/usr/local/bin/simon-live-fix.sh
 
 # Theme assets: convert the repo's SVGs to PNGs on the runner, copy
 # into the image at their final paths.
@@ -121,6 +123,7 @@ cp "$REPO/installer/calamares/settings.conf" rootfs/etc/calamares/settings.conf
 mkdir -p rootfs/usr/share/calamares/modules
 cp "$REPO/installer/calamares/shellprocess.conf" rootfs/usr/share/calamares/modules/shellprocess.conf
 cp "$REPO/installer/calamares/users.conf" rootfs/usr/share/calamares/modules/users.conf
+cp "$REPO/installer/calamares/displaymanager.conf" rootfs/usr/share/calamares/modules/displaymanager.conf
 cp "$REPO/installer/calamares/simon-wipe-second-disk.sh" rootfs/usr/local/bin/simon-wipe-second-disk.sh
 chmod +x rootfs/usr/local/bin/simon-wipe-second-disk.sh
 

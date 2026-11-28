@@ -114,21 +114,25 @@ cat > "$SKEL/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml" <<'EOF'
           <property name="color-style" type="int" value="0"/>
           <property name="image-style" type="int" value="5"/>
           <property name="last-image" type="string" value="/usr/share/backgrounds/simon-alabaster.png"/>
+          <property name="image-show" type="bool" value="true"/>
         </property>
         <property name="workspace1" type="empty">
           <property name="color-style" type="int" value="0"/>
           <property name="image-style" type="int" value="5"/>
           <property name="last-image" type="string" value="/usr/share/backgrounds/simon-alabaster.png"/>
+          <property name="image-show" type="bool" value="true"/>
         </property>
         <property name="workspace2" type="empty">
           <property name="color-style" type="int" value="0"/>
           <property name="image-style" type="int" value="5"/>
           <property name="last-image" type="string" value="/usr/share/backgrounds/simon-alabaster.png"/>
+          <property name="image-show" type="bool" value="true"/>
         </property>
         <property name="workspace3" type="empty">
           <property name="color-style" type="int" value="0"/>
           <property name="image-style" type="int" value="5"/>
           <property name="last-image" type="string" value="/usr/share/backgrounds/simon-alabaster.png"/>
+          <property name="image-show" type="bool" value="true"/>
         </property>
       </property>
     </property>
@@ -430,8 +434,16 @@ cp -a "$SKEL/Cloud Drive/." "$LIVE_HOME/Cloud Drive/" 2>/dev/null || true
 for f in Documents Projects "Photos & Media"; do
   sed -i 's|/home/USER_PLACEHOLDER|/home/xubuntu|g' "$LIVE_HOME/Desktop/$f.desktop"
 done
-LIVE_UID=$(id -u xubuntu 2>/dev/null || echo 999)
-LIVE_GID=$(id -g xubuntu 2>/dev/null || echo 999)
+# The live user is 'xubuntu' in Ubuntu live sessions. Its UID is set
+# by casper at boot, so resolve it instead of assuming one. Casper
+# creates the live user with UID/GID 1000 (since casper 1.486, Jan
+# 2023 — it used 999 before). v1.0 fell back to 999, which is why every
+# file the build created showed a lock emblem in the live session: the
+# booted live user is 1000, not 999. The live-fix script
+# (/usr/local/bin/simon-live-fix.sh) re-chowns by name at session start
+# as a safety net for any mismatch here.
+LIVE_UID=$(id -u xubuntu 2>/dev/null || echo 1000)
+LIVE_GID=$(id -g xubuntu 2>/dev/null || echo 1000)
 chown -R "$LIVE_UID:$LIVE_GID" "$LIVE_HOME/.config" "$LIVE_HOME/Desktop" \
   "$LIVE_HOME/Documents" "$LIVE_HOME/Projects" "$LIVE_HOME/Pictures" \
   "$LIVE_HOME/Cloud Drive"
@@ -497,15 +509,28 @@ if [ -f /usr/local/bin/simon-wipe-second-disk.sh ]; then
   chmod +x /usr/local/bin/simon-wipe-second-disk.sh
 fi
 # "Install Simon OS" launcher on the desktop and in the menu.
+# v1.0 FIX (live test 2026-11-28): the old launcher used plain
+# "Exec=calamares". As a normal user that cannot start the installer,
+# and with no trust metadata, Xfce showed "Untrusted application
+# launcher" and Launch Anyway timed out.
+# Upstream Calamares ships Exec=sh -c "pkexec calamares", but pkexec's
+# policy (com.github.calamares.calamares.pkexec.run) requires admin
+# authentication (auth_admin) and the live user has NO password, so
+# pkexec fails for them. "sudo -E calamares" is proven: the user ran
+# `sudo calamares` from the live terminal and it reached settings
+# validation (the live user has passwordless sudo). -E keeps the
+# session environment (DISPLAY / XDG_RUNTIME_DIR) so the GUI starts.
 cat > /usr/share/applications/simon-installer.desktop <<'EOF'
 [Desktop Entry]
 Version=1.0
 Type=Application
 Name=Install Simon OS
 Comment=Install Simon OS on this computer
-Exec=calamares
+Exec=sh -c "sudo -E calamares"
+TryExec=calamares
 Icon=simon-logo
 Terminal=false
+StartupNotify=true
 Categories=System;
 OnlyShowIn=XFCE;
 EOF
@@ -513,6 +538,55 @@ cp /usr/share/applications/simon-installer.desktop "$SKEL/Desktop/Install Simon 
 cp /usr/share/applications/simon-installer.desktop "$LIVE_HOME/Desktop/Install Simon OS.desktop"
 chmod +x "$SKEL/Desktop/Install Simon OS.desktop" "$LIVE_HOME/Desktop/Install Simon OS.desktop"
 chown "$LIVE_UID:$LIVE_GID" "$LIVE_HOME/Desktop/Install Simon OS.desktop"
+
+# Live-session fixups, run once at first login (see
+# build/simon-live-fix.sh). --root fixes ownership/permissions and
+# removes stock installer icons; --user trusts the desktop launchers
+# and applies the Simon wallpaper on the monitors xfdesktop actually
+# uses. The Exec lines check boot=casper first, so on an installed
+# system these entries are harmless no-ops and never invoke sudo.
+# Written to BOTH /etc/skel and the live user's home: the live home
+# comes from the image, but skel covers the case where the live home
+# is built from skel. (This section runs after the skel->live-home
+# copy above, so both locations are written explicitly.)
+for AUTO_HOME in "$SKEL" "$LIVE_HOME"; do
+  mkdir -p "$AUTO_HOME/.config/autostart"
+  cat > "$AUTO_HOME/.config/autostart/simon-live-fix-root.desktop" <<'EOF'
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Simon OS live-session fix (root)
+Comment=Fix live-session file ownership and remove stock installer icons
+Exec=sh -c "grep -q boot=casper /proc/cmdline && sudo /usr/local/bin/simon-live-fix.sh --root"
+Terminal=false
+X-GNOME-Autostart-enabled=true
+EOF
+  cat > "$AUTO_HOME/.config/autostart/simon-live-fix-user.desktop" <<'EOF'
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Simon OS live-session fix
+Comment=Trust desktop launchers and apply the Simon wallpaper
+Exec=sh -c "grep -q boot=casper /proc/cmdline && /usr/local/bin/simon-live-fix.sh --user"
+Terminal=false
+X-GNOME-Autostart-enabled=true
+EOF
+done
+chown -R "$LIVE_UID:$LIVE_GID" "$LIVE_HOME/.config/autostart"
+
+# Remove the stock Ubuntu installer launchers so only "Install Simon
+# OS" is offered. The "Install Xubuntu" desktop icon is placed by
+# casper at boot from the ubuntu-desktop-bootstrap snap's .desktop
+# file, so deleting the source files stops it being offered — and the
+# live-fix script removes any copy casper still manages to place on
+# the desktop at session start.
+rm -f /usr/share/applications/ubiquity.desktop \
+      /usr/share/applications/ubuntu-desktop-bootstrap.desktop \
+      /var/lib/snapd/desktop/applications/ubuntu-desktop-bootstrap_ubuntu-desktop-bootstrap.desktop \
+      "$SKEL/Desktop/ubiquity.desktop" \
+      "$SKEL/Desktop/ubuntu-desktop-bootstrap_ubuntu-desktop-bootstrap.desktop" \
+      "$LIVE_HOME/Desktop/ubiquity.desktop" \
+      "$LIVE_HOME/Desktop/ubuntu-desktop-bootstrap_ubuntu-desktop-bootstrap.desktop" || true
 
 echo "== customize: fast boot — trim unneeded services =="
 # 3.7 GB RAM, dual-core: do not start what the laptop does not use.

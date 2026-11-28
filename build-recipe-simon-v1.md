@@ -1,8 +1,11 @@
 # Simon OS v1.0 — Build Recipe
 
 **Date:** 2026-11-28
-**Status:** files written locally in `~/workspace/simon-os/`, not pushed
-yet. Build has not run. No ISO exists yet.
+**Status:** v1.0.1 live-test fixes pushed to `rohit9edit-dev/Simon-OS`
+main (see §11). The first ISO (built from commit 30a8c90) was live-tested
+on the laptop on 2026-11-28 and found 5 bugs; all 5 are fixed here.
+No new ISO has been built from the fixes yet — trigger a build, then
+live-test again before installing.
 **Target laptop:** HP Laptop 15q-by0xx, AMD A9-9420 dual-core,
 3.7 GB RAM, 128 GB SSD (install target) + 931 GB HDD,
 Realtek RTL8723DE WiFi. Fedora 44 currently on it, wiped at install.
@@ -399,3 +402,61 @@ the live user, and the fix is in `simonos-customize.sh` (the
   first).
 - Personal AI agent bundling — after the agent itself runs on his
   laptop, not in v1.
+
+## 11. v1.0.1 live-test fixes (2026-11-28, after first ISO)
+
+First ISO (commit 30a8c90) live-tested on the laptop 2026-11-28. Five
+bugs found, all in the build, all fixed in this repo (no build run yet
+from the fixes). Root causes were verified against Calamares upstream
+source and Ubuntu 24.04 package lists, not guessed.
+
+1. **Calamares would not start** ("invalid settings"). `settings.conf`
+   used camelCase `dontChroot` / `quitAtEnd` (Calamares wants hyphenated
+   `dont-chroot` / `quit-at-end`), had no `branding:` key, and was missing
+   `prompt-install`, `oem-setup`, `hide-back-and-next-during-exec`.
+   Fixed: all 6 required keys present, `branding: simon`. The
+   shellprocess instance id was `shellprocess@wipe-second-disk` — the
+   `@` makes `InstanceKey::validate()` reject it; fixed to the bare id
+   `wipe-second-disk` (Calamares forms `shellprocess@wipe-second-disk`
+   from module + id itself). `modules-search: [ local ]` was KEPT:
+   "local" expands to the system module directory, and ModuleManager
+   searches ONLY the listed paths — deleting the line would leave
+   Calamares with no modules at all. Redundant instance entries for
+   partition / keyboard / summary / welcome were dropped (no .conf
+   files exist for them in the base package; modules use defaults).
+   New `installer/calamares/displaymanager.conf` (`displaymanagers:
+   [ lightdm ]`) — the displaymanager module FAILS the install if the
+   list is empty, and no config ships with the base package.
+2. **Installer launcher untrusted / timed out.** Exec is now
+   `sh -c "sudo -E calamares"` (passwordless sudo in the live session;
+   pkexec would need a password the live user does not have), plus
+   `TryExec` and `StartupNotify`. New live-fix script
+   (`build/simon-live-fix.sh`, `--user` mode) also sets the gio
+   `metadata::xfce-exe-checksum` on every desktop launcher — Xfce
+   needs that as well as the executable bit to trust a launcher.
+3. **Lock emblems on desktop icons.** The build chowned files to UID
+   999; casper creates the live user with UID 1000 (since casper
+   1.486). Fallback changed to 1000, and the live-fix script
+   (`--root` mode) re-chowns the live user's home by name at session
+   start as a safety net.
+4. **Stock Xubuntu wallpaper, not Alabaster.** Since xfdesktop 4.11
+   the backdrop property is `monitor<NAME>` (e.g. `monitoreDP-1`),
+   not `monitor0`. The live-fix script sets the Simon wallpaper via
+   `xfconf-query` on the monitor properties xfdesktop actually uses
+   (discovered at session start); the static XML keeps `monitor0` as
+   a fallback and now also sets `image-show`.
+5. **Stock "Install Xubuntu" icon.** Its source .desktop files are
+   removed from the image, and the live-fix script deletes any copy
+   casper re-creates on the desktop at boot.
+
+**Not yet proven:** whether Calamares now starts — that can only be
+proven by booting the new ISO. Trigger a build, live-test, then install.
+
+**Known gap, NOT fixed here (needs the user's call):** the wipe script
+(`installer/calamares/simon-wipe-second-disk.sh`) takes the install
+target as `$1`, but `shellprocess.conf` calls it with no argument, so
+it exits 0 and wipes nothing — the second disk is currently NOT wiped
+by the installer. Fixing it means passing the target device through
+Calamares (e.g. `${ROOT}` + `findmnt`), which is a behaviour change
+that can wipe the wrong disk if wrong, so it was left alone on
+purpose. Flag it to the user before the next build.
