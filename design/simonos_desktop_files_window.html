@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SimonOS Alabaster</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+        user-select: none;
+      }
+    }
+    ::-webkit-scrollbar { display: none; }
+    .frosted-menubar {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    .frosted-window {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(40px) saturate(190%);
+      -webkit-backdrop-filter: blur(40px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 20px 50px -12px rgba(15, 23, 42, 0.08), 0 4px 16px -4px rgba(15, 23, 42, 0.04), 0 0 0 1px rgba(0, 0, 0, 0.04);
+    }
+    .frosted-dock {
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(32px) saturate(200%);
+      -webkit-backdrop-filter: blur(32px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 18px 45px -8px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.03);
+    }
+    .subtle-mesh-bg {
+      background:
+        radial-gradient(at 0% 0%, rgba(241, 245, 249, 1) 0px, transparent 50%),
+        radial-gradient(at 85% 15%, rgba(238, 242, 246, 0.9) 0px, transparent 50%),
+        radial-gradient(at 50% 50%, rgba(255, 255, 255, 1) 0px, transparent 60%),
+        radial-gradient(at 100% 100%, rgba(243, 244, 246, 1) 0px, transparent 50%),
+        radial-gradient(at 10% 90%, rgba(235, 238, 243, 0.8) 0px, transparent 50%),
+        #f8f9fa;
+    }
+    .traffic-btn {
+      transition: filter 0.15s ease, transform 0.15s ease;
+    }
+    .traffic-btn:hover {
+      filter: brightness(0.92);
+      transform: scale(1.05);
+    }
+</style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "background": "#f8f9fa",
+          "surface": "#ffffff",
+          "surface-subtle": "#f1f3f5",
+          "surface-border": "rgba(0, 0, 0, 0.06)",
+          "on-surface": "#0f172a",
+          "on-surface-variant": "#475569",
+          "on-surface-muted": "#94a3b8",
+          "accent-blue": "#2563eb",
+          "accent-amber": "#d97706"
+        },
+        fontFamily: {
+          sans: ["Hanken Grotesk", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
+          mono: ["JetBrains Mono", "monospace"]
+        }
+      }
+    }
+  }
+</script>
+</head>
+<body class="bg-background font-sans text-on-surface h-screen w-screen overflow-hidden flex flex-col relative select-none antialiased">
+<!-- Desktop Wallpaper & Subtle Ambient Light Atmosphere -->
+<div class="absolute inset-0 pointer-events-none z-0 subtle-mesh-bg">
+<!-- Minimalist fluid silk ceramic lighting overlay -->
+<div class="absolute -top-40 left-1/4 w-[750px] h-[550px] rounded-full bg-white/70 blur-[130px]"></div>
+<div class="absolute bottom-10 right-1/4 w-[600px] h-[600px] rounded-full bg-slate-100/60 blur-[140px]"></div>
+<div class="absolute top-1/3 left-10 w-[450px] h-[450px] rounded-full bg-amber-50/25 blur-[120px]"></div>
+<div class="absolute inset-0 bg-[radial-gradient(#00000008_1px,transparent_1px)] [background-size:24px_24px] opacity-40"></div>
+</div>
+<!-- 1. TOP MENU BAR (Pristine Translucent Frosted Glass) -->
+<header class="h-8 w-full z-40 px-3.5 flex items-center justify-between frosted-menubar shrink-0 text-xs text-on-surface">
+<!-- Left: SimonOS Monogram & Menus -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5 cursor-pointer hover:opacity-75 transition-opacity">
+<div class="w-4 h-4 rounded-md bg-slate-900 flex items-center justify-center text-white font-bold text-[10px] tracking-tight shadow-sm">
+        S
+      </div>
+<span class="font-semibold text-slate-900 tracking-tight text-[12px]">SimonOS</span>
+</div>
+<nav class="hidden md:flex items-center gap-3.5 text-slate-700 font-medium text-[12px]">
+<button class="hover:text-slate-950 transition-colors">File</button>
+<button class="hover:text-slate-950 transition-colors">Edit</button>
+<button class="hover:text-slate-950 transition-colors">View</button>
+<button class="hover:text-slate-950 transition-colors">Go</button>
+<button class="hover:text-slate-950 transition-colors">Window</button>
+<button class="hover:text-slate-950 transition-colors">Help</button>
+</nav>
+</div>
+<!-- Center: Omni-Search Spotlight Pill -->
+<div class="flex items-center gap-2 px-3 py-1 rounded-full bg-slate-200/50 hover:bg-slate-200/80 border border-slate-300/40 shadow-xs transition-all cursor-pointer text-slate-600">
+<span class="material-symbols-outlined text-[14px] text-slate-500">search</span>
+<span class="font-normal text-[11px] text-slate-600">Search SimonOS or apps...</span>
+<kbd class="font-mono text-[9px] bg-white/90 text-slate-500 px-1.5 py-0.5 rounded border border-slate-200 shadow-2xs font-semibold">⌘Space</kbd>
+</div>
+<!-- Right: Status Tray (Wi-Fi, Bluetooth, Battery, Sound, Clock) -->
+<div class="flex items-center gap-3.5 font-medium text-[11px] text-slate-600">
+<div class="hidden sm:flex items-center gap-2.5">
+<button class="hover:text-slate-900 transition-colors" title="Wi-Fi 6E Connected">
+<span class="material-symbols-outlined text-[15px]">wifi</span>
+</button>
+<button class="hover:text-slate-900 transition-colors" title="Bluetooth Active">
+<span class="material-symbols-outlined text-[15px]">bluetooth</span>
+</button>
+<div class="flex items-center gap-1 hover:text-slate-900 transition-colors" title="Battery 98% (Power Adapter Connected)">
+<span class="text-[10px] font-mono">98%</span>
+<span class="material-symbols-outlined text-[15px] text-emerald-600">battery_charging_90</span>
+</div>
+<button class="hover:text-slate-900 transition-colors" title="Sound Output: Internal Studio Speakers">
+<span class="material-symbols-outlined text-[15px]">volume_up</span>
+</button>
+<button class="hover:text-slate-900 transition-colors" title="Control Center">
+<span class="material-symbols-outlined text-[15px]">tune</span>
+</button>
+</div>
+<div class="h-3 w-[1px] bg-slate-300 hidden sm:block"></div>
+<!-- Clock & Date -->
+<div class="flex items-center gap-1.5 text-slate-900 font-medium text-[11px] cursor-pointer hover:text-accent-blue">
+<span>Mon Oct 24</span>
+<span class="font-mono font-semibold">2:30 PM</span>
+</div>
+</div>
+</header>
+<!-- DESKTOP WORKSPACE CANVAS -->
+<main class="flex-1 w-full relative p-4 overflow-hidden">
+<!-- 3. AUTHENTIC DESKTOP ICONS (Left Vertical Column) -->
+<section aria-label="Desktop Folders and Disks" class="absolute top-4 left-5 z-20 flex flex-col gap-3.5 w-24"><!-- Icon 1: SimonOS SSD -->
+<button class="group flex flex-col items-center gap-1.5 p-2 rounded-xl hover:bg-slate-900/[0.04] active:bg-slate-900/[0.08] focus:outline-none transition-all cursor-pointer text-center">
+<div class="w-12 h-12 rounded-2xl bg-white/90 border border-slate-200/80 shadow-sm flex items-center justify-center group-hover:scale-105 group-hover:shadow-md transition-all">
+<span class="material-symbols-outlined text-slate-800 text-[26px]">hard_drive</span>
+</div>
+<span class="font-medium text-[11px] text-slate-800 tracking-tight leading-tight drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)]">SimonOS SSD</span>
+</button>
+<!-- Icon 2: Applications -->
+<button class="group flex flex-col items-center gap-1.5 p-2 rounded-xl hover:bg-slate-900/[0.04] active:bg-slate-900/[0.08] focus:outline-none transition-all cursor-pointer text-center">
+<div class="w-12 h-12 rounded-2xl bg-gradient-to-b from-blue-50 to-white border border-blue-200/80 shadow-sm flex items-center justify-center group-hover:scale-105 group-hover:shadow-md transition-all">
+<span class="material-symbols-outlined text-blue-600 text-[26px]">apps</span>
+</div>
+<span class="font-medium text-[11px] text-slate-800 tracking-tight leading-tight drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)]">Applications</span>
+</button>
+<!-- Icon 3: Documents -->
+<button class="group flex flex-col items-center gap-1.5 p-2 rounded-xl hover:bg-slate-900/[0.04] active:bg-slate-900/[0.08] focus:outline-none transition-all cursor-pointer text-center">
+<div class="w-12 h-12 rounded-2xl bg-gradient-to-b from-amber-50 to-white border border-amber-200/70 shadow-sm flex items-center justify-center group-hover:scale-105 group-hover:shadow-md transition-all">
+<span class="material-symbols-outlined text-amber-700 text-[26px]">folder</span>
+</div>
+<span class="font-medium text-[11px] text-slate-800 tracking-tight leading-tight drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)]">Documents</span>
+</button>
+<!-- Icon 4: Projects -->
+<button class="group flex flex-col items-center gap-1.5 p-2 rounded-xl hover:bg-slate-900/[0.04] active:bg-slate-900/[0.08] focus:outline-none transition-all cursor-pointer text-center">
+<div class="w-12 h-12 rounded-2xl bg-white/90 border border-slate-200/80 shadow-sm flex items-center justify-center group-hover:scale-105 group-hover:shadow-md transition-all">
+<span class="material-symbols-outlined text-indigo-600 text-[26px]">draw</span>
+</div>
+<span class="font-medium text-[11px] text-slate-800 tracking-tight leading-tight drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)]">Projects</span>
+</button>
+<!-- Icon 5: Photos & Media -->
+<button class="group flex flex-col items-center gap-1.5 p-2 rounded-xl hover:bg-slate-900/[0.04] active:bg-slate-900/[0.08] focus:outline-none transition-all cursor-pointer text-center">
+<div class="w-12 h-12 rounded-2xl bg-white/90 border border-slate-200/80 shadow-sm flex items-center justify-center group-hover:scale-105 group-hover:shadow-md transition-all">
+<span class="material-symbols-outlined text-rose-500 text-[26px]">photo_library</span>
+</div>
+<span class="font-medium text-[11px] text-slate-800 tracking-tight leading-tight drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)]">Photos &amp; Media</span>
+</button>
+<!-- Icon 6: Cloud Drive -->
+<button class="group flex flex-col items-center gap-1.5 p-2 rounded-xl hover:bg-slate-900/[0.04] active:bg-slate-900/[0.08] focus:outline-none transition-all cursor-pointer text-center">
+<div class="w-12 h-12 rounded-2xl bg-gradient-to-b from-sky-50 to-white border border-blue-100 shadow-sm flex items-center justify-center group-hover:scale-105 group-hover:shadow-md transition-all">
+<span class="material-symbols-outlined text-sky-600 text-[26px]">cloud_done</span>
+</div>
+<span class="font-medium text-[11px] text-slate-800 tracking-tight leading-tight drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)]">Cloud Drive</span>
+</button>
+<!-- Icon 7: Trash -->
+<button class="group flex flex-col items-center gap-1.5 p-2 rounded-xl hover:bg-slate-900/[0.04] active:bg-slate-900/[0.08] focus:outline-none transition-all cursor-pointer text-center">
+<div class="w-12 h-12 rounded-2xl bg-slate-100/90 border border-slate-200 shadow-sm flex items-center justify-center group-hover:scale-105 group-hover:shadow-md transition-all">
+<span class="material-symbols-outlined text-slate-500 text-[26px]">delete</span>
+</div>
+<span class="font-medium text-[11px] text-slate-800 tracking-tight leading-tight drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)]">Trash</span>
+</button></section>
+<!-- 4. ACTIVE MAIN WINDOW: "SimonOS Workspace & Projects" (Center-Left) -->
+<!-- 5. SECONDARY FLOATING UTILITY WINDOWS (Right Side) -->
+<div class="absolute top-10 left-32 md:left-44 lg:left-48 w-[840px] max-w-[85vw] h-[520px] rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-[0_20px_50px_rgba(15,23,42,0.09),0_4px_16px_rgba(15,23,42,0.04)] flex flex-col z-30 overflow-hidden font-sans select-none"><header class="h-12 border-b border-slate-200/80 bg-slate-50/70 backdrop-blur-md px-4 flex items-center justify-between shrink-0"><div class="flex items-center gap-6"><div class="flex items-center gap-2"><button class="w-3 h-3 rounded-full bg-[#FF5F56] border border-black/10 traffic-btn"></button><button class="w-3 h-3 rounded-full bg-[#FFBD2E] border border-black/10 traffic-btn"></button><button class="w-3 h-3 rounded-full bg-[#27C93F] border border-black/10 traffic-btn"></button></div><div class="flex items-center gap-0.5 bg-slate-200/60 p-0.5 rounded-md text-slate-600"><button class="p-1 rounded hover:bg-white hover:shadow-2xs transition-all"><span class="material-symbols-outlined text-[16px] leading-none">chevron_left</span></button><button class="p-1 rounded hover:bg-white hover:shadow-2xs transition-all text-slate-400"><span class="material-symbols-outlined text-[16px] leading-none">chevron_right</span></button></div><div class="flex items-center gap-1.5 text-xs font-medium text-slate-700"><span class="text-slate-400 font-normal">SimonOS SSD</span><span class="text-slate-400 text-[10px]">/</span><span class="font-semibold text-slate-900 flex items-center gap-1"><span class="material-symbols-outlined text-amber-600 text-[15px]">folder</span>Documents</span></div></div><div class="flex items-center gap-3"><div class="flex items-center bg-slate-200/60 p-0.5 rounded-lg text-slate-600"><button class="p-1 rounded bg-white shadow-2xs text-slate-900"><span class="material-symbols-outlined text-[16px] leading-none">grid_view</span></button><button class="p-1 rounded hover:text-slate-900 transition-colors"><span class="material-symbols-outlined text-[16px] leading-none">format_list_bulleted</span></button><button class="p-1 rounded hover:text-slate-900 transition-colors"><span class="material-symbols-outlined text-[16px] leading-none">view_column</span></button></div><div class="flex items-center gap-1.5 bg-slate-100/90 border border-slate-200 px-2.5 py-1 rounded-lg text-xs text-slate-600 w-44"><span class="material-symbols-outlined text-[14px] text-slate-400">search</span><input class="bg-transparent border-none p-0 text-xs w-full focus:outline-none placeholder-slate-400 text-slate-700" placeholder="Search Documents..." readonly="" type="text"/></div></div></header><div class="flex-1 flex overflow-hidden"><aside class="w-48 bg-slate-50/50 border-r border-slate-200/70 p-3 flex flex-col gap-4 text-xs shrink-0 select-none overflow-y-auto"><div><div class="px-2 py-1 text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Favorites</div><nav class="mt-1 flex flex-col gap-0.5"><a class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-slate-200/50 transition-colors" href="#"><span class="material-symbols-outlined text-blue-500 text-[16px]">wifi_tethering</span><span>AirDrop</span></a><a class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-slate-200/50 transition-colors" href="#"><span class="material-symbols-outlined text-slate-500 text-[16px]">schedule</span><span>Recents</span></a><a class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-slate-200/50 transition-colors" href="#"><span class="material-symbols-outlined text-blue-600 text-[16px]">apps</span><span>Applications</span></a><a class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-blue-50 text-blue-700 font-medium" href="#"><span class="material-symbols-outlined text-blue-600 text-[16px]">folder</span><span>Documents</span></a><a class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-slate-200/50 transition-colors" href="#"><span class="material-symbols-outlined text-slate-500 text-[16px]">download</span><span>Downloads</span></a></nav></div><div><div class="px-2 py-1 text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Locations</div><nav class="mt-1 flex flex-col gap-0.5"><a class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-slate-200/50 transition-colors" href="#"><span class="material-symbols-outlined text-slate-500 text-[16px]">hard_drive</span><span>SimonOS SSD</span></a><a class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-slate-200/50 transition-colors" href="#"><span class="material-symbols-outlined text-sky-500 text-[16px]">cloud</span><span>Cloud Drive</span></a><a class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-slate-200/50 transition-colors" href="#"><span class="material-symbols-outlined text-slate-400 text-[16px]">usb</span><span>External Backup</span></a></nav></div><div><div class="px-2 py-1 text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Tags</div><div class="mt-1 flex flex-col gap-0.5"><div class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-slate-200/50 cursor-pointer"><span class="w-2 h-2 rounded-full bg-blue-500"></span><span>Work</span></div><div class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-slate-200/50 cursor-pointer"><span class="w-2 h-2 rounded-full bg-purple-500"></span><span>Personal</span></div><div class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-slate-200/50 cursor-pointer"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>Projects</span></div></div></div></aside><section class="flex-1 bg-white/70 p-5 overflow-y-auto flex flex-col justify-between"><div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-3 lg:grid-cols-4 gap-4"><div class="flex flex-col items-center p-3 rounded-xl hover:bg-slate-100/70 border border-transparent hover:border-slate-200/60 transition-all cursor-pointer group text-center"><div class="w-14 h-14 rounded-2xl bg-amber-50/80 border border-amber-200/60 flex items-center justify-center text-amber-600 group-hover:scale-105 transition-transform shadow-xs"><span class="material-symbols-outlined text-[32px]">folder</span></div><span class="mt-2 font-medium text-xs text-slate-800 tracking-tight line-clamp-1">Client Presentations</span><span class="text-[10px] text-slate-400 mt-0.5 font-mono">12 items • 420 MB</span></div><div class="flex flex-col items-center p-3 rounded-xl hover:bg-slate-100/70 border border-transparent hover:border-slate-200/60 transition-all cursor-pointer group text-center"><div class="w-14 h-14 rounded-2xl bg-amber-50/80 border border-amber-200/60 flex items-center justify-center text-amber-600 group-hover:scale-105 transition-transform shadow-xs"><span class="material-symbols-outlined text-[32px]">folder</span></div><span class="mt-2 font-medium text-xs text-slate-800 tracking-tight line-clamp-1">Brand Assets 2025</span><span class="text-[10px] text-slate-400 mt-0.5 font-mono">48 items • 1.8 GB</span></div><div class="flex flex-col items-center p-3 rounded-xl hover:bg-slate-100/70 border border-transparent hover:border-slate-200/60 transition-all cursor-pointer group text-center"><div class="w-14 h-14 rounded-2xl bg-amber-50/80 border border-amber-200/60 flex items-center justify-center text-amber-600 group-hover:scale-105 transition-transform shadow-xs"><span class="material-symbols-outlined text-[32px]">folder_special</span></div><span class="mt-2 font-medium text-xs text-slate-800 tracking-tight line-clamp-1">Design System Tokens</span><span class="text-[10px] text-slate-400 mt-0.5 font-mono">8 items • 64 MB</span></div><div class="flex flex-col items-center p-3 rounded-xl hover:bg-slate-100/70 border border-transparent hover:border-slate-200/60 transition-all cursor-pointer group text-center"><div class="w-14 h-14 rounded-2xl bg-gradient-to-b from-blue-50 to-blue-100/60 border border-blue-200/70 flex items-center justify-center text-blue-600 group-hover:scale-105 transition-transform shadow-xs"><span class="material-symbols-outlined text-[30px]">slideshow</span></div><span class="mt-2 font-medium text-xs text-slate-800 tracking-tight line-clamp-1">Quarterly_Pitch_v2.key</span><span class="text-[10px] text-slate-400 mt-0.5 font-mono">24.5 MB • Today</span></div><div class="flex flex-col items-center p-3 rounded-xl hover:bg-slate-100/70 border border-transparent hover:border-slate-200/60 transition-all cursor-pointer group text-center"><div class="w-14 h-14 rounded-2xl bg-gradient-to-b from-rose-50 to-rose-100/60 border border-rose-200/70 flex items-center justify-center text-rose-600 group-hover:scale-105 transition-transform shadow-xs"><span class="material-symbols-outlined text-[30px]">picture_as_pdf</span></div><span class="mt-2 font-medium text-xs text-slate-800 tracking-tight line-clamp-1">SimonOS_Architecture.pdf</span><span class="text-[10px] text-slate-400 mt-0.5 font-mono">4.2 MB • Yesterday</span></div><div class="flex flex-col items-center p-3 rounded-xl hover:bg-slate-100/70 border border-transparent hover:border-slate-200/60 transition-all cursor-pointer group text-center"><div class="w-14 h-14 rounded-2xl bg-gradient-to-b from-purple-50 to-purple-100/60 border border-purple-200/70 flex items-center justify-center text-purple-600 group-hover:scale-105 transition-transform shadow-xs"><span class="material-symbols-outlined text-[30px]">design_services</span></div><span class="mt-2 font-medium text-xs text-slate-800 tracking-tight line-clamp-1">Design_Master_Final.fig</span><span class="text-[10px] text-slate-400 mt-0.5 font-mono">112 MB • Oct 22</span></div></div></section></div><footer class="h-7 bg-slate-50/80 border-t border-slate-200/70 px-4 flex items-center justify-between text-[11px] text-slate-500 font-normal shrink-0"><span>6 items</span><span class="font-mono text-[10px] text-slate-400">2.4 GB available on SimonOS SSD</span></footer></div></main>
+<!-- 6. FLOATING BOTTOM DOCK (macOS-Style Luxury Light Frosted Dock) -->
+<footer class="h-16 w-full z-40 pb-2 flex items-center justify-center shrink-0 pointer-events-none">
+<div class="frosted-dock px-3.5 py-1.5 rounded-2xl flex items-center gap-2 pointer-events-auto transition-all"><!-- Dock Icon 1: Finder / Files -->
+<button class="relative group p-2 rounded-xl hover:bg-slate-900/[0.06] transition-all cursor-pointer flex flex-col items-center" title="Finder">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-b from-blue-400 to-blue-600 shadow-xs flex items-center justify-center text-white group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[22px]">folder</span>
+</div>
+<span class="absolute -bottom-1 w-1 h-1 rounded-full bg-slate-700"></span>
+</button>
+<!-- Dock Icon 2: Safari / Web Browser -->
+<button class="relative group p-2 rounded-xl hover:bg-slate-900/[0.06] transition-all cursor-pointer flex flex-col items-center" title="Safari">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-b from-sky-400 to-blue-500 shadow-xs flex items-center justify-center text-white group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[22px]">explore</span>
+</div>
+<span class="absolute -bottom-1 w-1 h-1 rounded-full bg-slate-700"></span>
+</button>
+<!-- Dock Icon 3: Mail -->
+<button class="relative group p-2 rounded-xl hover:bg-slate-900/[0.06] transition-all cursor-pointer flex flex-col items-center" title="Mail">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-b from-blue-500 to-indigo-600 shadow-xs flex items-center justify-center text-white group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[22px]">mail</span>
+</div>
+</button>
+<!-- Dock Icon 4: Notes -->
+<button class="relative group p-2 rounded-xl hover:bg-slate-900/[0.06] transition-all cursor-pointer flex flex-col items-center" title="Notes">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-b from-amber-300 to-yellow-400 shadow-xs flex items-center justify-center text-amber-950 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[22px]">edit_note</span>
+</div>
+</button>
+<!-- Dock Icon 5: Terminal / Developer Studio -->
+<button class="relative group p-2 rounded-xl hover:bg-slate-900/[0.06] transition-all cursor-pointer flex flex-col items-center" title="Terminal">
+<div class="w-10 h-10 rounded-xl bg-slate-900 shadow-xs flex items-center justify-center text-blue-400 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[22px]">terminal</span>
+</div>
+</button>
+<!-- Dock Icon 6: Photos -->
+<button class="relative group p-2 rounded-xl hover:bg-slate-900/[0.06] transition-all cursor-pointer flex flex-col items-center" title="Photos">
+<div class="w-10 h-10 rounded-xl bg-white border border-slate-200 shadow-xs flex items-center justify-center text-rose-500 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[22px]">palette</span>
+</div>
+</button>
+<!-- Dock Icon 7: Music -->
+<button class="relative group p-2 rounded-xl hover:bg-slate-900/[0.06] transition-all cursor-pointer flex flex-col items-center" title="Music">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-b from-rose-500 to-red-500 shadow-xs flex items-center justify-center text-white group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[22px]">music_note</span>
+</div>
+</button>
+<!-- Dock Icon 8: App Store -->
+<button class="relative group p-2 rounded-xl hover:bg-slate-900/[0.06] transition-all cursor-pointer flex flex-col items-center" title="App Store">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-b from-blue-500 to-blue-600 shadow-xs flex items-center justify-center text-white group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[22px]">storefront</span>
+</div>
+</button>
+<!-- Dock Separator -->
+<div class="h-8 w-[1px] bg-slate-300/70 mx-1"></div>
+<!-- Dock Icon 9: System Settings -->
+<button class="relative group p-2 rounded-xl hover:bg-slate-900/[0.06] transition-all cursor-pointer flex flex-col items-center" title="System Settings">
+<div class="w-10 h-10 rounded-xl bg-slate-200 border border-slate-300 shadow-xs flex items-center justify-center text-slate-700 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[22px]">settings</span>
+</div>
+</button></div>
+</footer>
+<!-- Light Operating System Interactive Micro-scripts -->
+<script>
+  (function () {
+    // Audio Player Toggle
+    const audioBtn = document.getElementById('audio-play-btn');
+    const audioIcon = document.getElementById('audio-play-icon');
+    let isPlaying = true;
+    if (audioBtn && audioIcon) {
+      audioBtn.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        audioIcon.textContent = isPlaying ? 'pause' : 'play_arrow';
+      });
+    }
+
+    // Gentle realistic system jitter for activity monitor
+    const cpuStat = document.getElementById('cpu-stat');
+    const cpuBar = document.getElementById('cpu-bar');
+    setInterval(() => {
+      if (cpuStat && cpuBar) {
+        const val = Math.floor(10 + Math.random() * 5);
+        cpuStat.textContent = val + '%';
+        cpuBar.style.width = val + '%';
+      }
+    }, 4000);
+  })();
+</script>
+</body></html>

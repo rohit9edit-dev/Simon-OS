@@ -1,0 +1,16 @@
+[Plymouth Theme]
+Name=Simon OS
+Description=Simon OS — black screen, S logo, progress bar
+ModuleName=two-step
+
+[two-step]
+Font=DejaVu Sans 12
+TitleFont=DejaVu Sans 24
+Title=Simon OS
+ImageDir=/usr/share/plymouth/themes/simonos
+BackgroundStartColor=0x1b1b1f
+BackgroundEndColor=0x1b1b1f
+ProgressBarBackgroundColor=0x3a3a40
+ProgressBarForegroundColor=0xffffff
+UseProgressBar=true
+DialogClearsBootSplash=true

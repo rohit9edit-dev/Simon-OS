@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <!-- Simon OS Plymouth boot background.
+       Plymouth cannot run HTML/JS, so the boot screen is a single
+       static image: dark #1b1b1f, S logo in a glass square, "SimonOS",
+       build line. Plymouth's own two-step progress bar is drawn
+       underneath by the theme (see theme/plymouth/simonos/).
+       No APFS / T2 / M3 Pro / 32 GB strings here: those were prototype
+       fiction in the HTML and are not real on the target laptop. -->
+  <defs>
+    <radialGradient id="glow" cx="0.5" cy="0.46" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.6"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1920" height="1080" fill="#1b1b1f"/>
+  <rect width="1920" height="1080" fill="url(#glow)"/>
+
+  <!-- S logo tile, centred, 96px -->
+  <g transform="translate(912, 396)">
+    <rect x="0" y="0" width="96" height="96" rx="26" fill="#000000"/>
+    <rect x="0.5" y="0.5" width="95" height="95" rx="25.5" fill="none" stroke="#ffffff" stroke-opacity="0.12"/>
+    <g transform="translate(24, 24) scale(0.5)">
+      <path d="M33 13.5H20C16.41 13.5 13.5 16.41 13.5 20C13.5 23.59 16.41 26.5 20 26.5H28C31.59 26.5 34.5 29.41 34.5 33C34.5 36.59 31.59 39.5 28 39.5H15"
+            fill="none" stroke="#f8f9fa" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+      <circle cx="34.5" cy="13.5" r="2" fill="#f8f9fa"/>
+      <circle cx="13.5" cy="39.5" r="2" fill="#f8f9fa"/>
+    </g>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="960" y="560" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="42" font-weight="500" fill="#f8f9fa" letter-spacing="-1">Simon<tspan font-weight="300" fill="#c7c6cb">OS</tspan></text>
+  <text x="960" y="592" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#76777b" letter-spacing="3">BUILD 1.0</text>
+
+  <rect width="1920" height="1080" fill="url(#vignette)"/>
+</svg>

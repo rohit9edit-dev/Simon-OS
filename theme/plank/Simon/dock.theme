@@ -1,0 +1,12 @@
+[PlankTheme]
+# Simon OS — frosted light dock theme for Plank.
+# Values match theme/SIMON-DESIGN-TOKENS.md: white at 0.65 opacity,
+# 12px radius, soft shadow. Plank reads this file from
+# /usr/share/plank/themes/Simon/dock.theme.
+TopRoundness=12
+BottomRoundness=12
+LineWidth=1
+OuterStrokeColor=255;;255;;255;;180
+FillStartColor=255;;255;;255;;166
+FillEndColor=248;;249;;250;;166
+InnerStrokeColor=255;;255;;255;;200
